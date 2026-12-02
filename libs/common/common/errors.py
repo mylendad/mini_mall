@@ -205,6 +205,18 @@ class ErrorCode(StrEnum):
         "Reservation is not in active state",
     )
 
+    # order-service.
+    ORDER_NOT_FOUND = (
+        "ORDER_NOT_FOUND",
+        HTTPStatus.NOT_FOUND,
+        "Order not found",
+    )
+    INVALID_ORDER_STATE = (
+        "INVALID_ORDER_STATE",
+        HTTPStatus.CONFLICT,
+        "Order is not in the required state for this operation",
+    )
+
 
 #: Сквозной код для HTTPException, пришедших не из нашего кода (роутинг Starlette,
 #: 404 и т. п.): статус и текст задаёт само исключение, поэтому связать его с

@@ -53,5 +53,6 @@ cp services/auth/.env.example services/auth/.env   # если есть
 | [Общая библиотека](docs/libs-common.md) | Пакет `common`, подключение, правила |
 | [Сервис auth](docs/services/auth.md) | Конфигурация, БД, API, безопасность, тесты |
 | [Сервис inventory](docs/services/inventory.md) | Склад, резервы, сага, outbox → Kafka, low-stock, тесты |
+| [Сервис order](docs/services/order.md) | Заказы, Saga Orchestrator, outbox (два топика), сторож, тесты |
 | [Контейнеризация](docs/docker.md) | Dockerfile, сборка, compose |
 | [Генерация API-документации](docs/code-reference.md) | pdoc из docstrings |

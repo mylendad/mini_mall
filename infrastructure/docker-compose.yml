@@ -128,3 +128,45 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  order-migrate:
+    build:
+      context: ..
+      dockerfile: services/order/Dockerfile
+    image: order-service
+    command: ['sh', '-c', 'cd /app/services/order && alembic -c alembic.ini upgrade head']
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/mini_mall_order
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: 'no'
+
+  order-service:
+    build:
+      context: ..
+      dockerfile: services/order/Dockerfile
+    image: order-service
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/mini_mall_order
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      CATALOG_BASE_URL: http://host.docker.internal:8100
+      APP_NAME: order-service
+      ENVIRONMENT: development
+      LOG_LEVEL: INFO
+    ports:
+      - "8300:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      order-migrate:
+        condition: service_completed_successfully
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/ready').status==200 else 1)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5

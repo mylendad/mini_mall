@@ -13,6 +13,7 @@
 | [Сервис `auth`](services/auth.md) | Назначение, конфигурация, БД, API, безопасность, тесты, миграции |
 | [Сервис `catalog`](services/catalog.md) | Каталог продуктов и категорий: PG → ES синхронизация (outbox), поиск, admin-reindex, тесты |
 | [Сервис `inventory`](services/inventory.md) | Складской учёт: резервы без перепродажи, сага-участие, outbox → Kafka, low-stock, тесты |
+| [Сервис `order`](services/order.md) | Заказы и Saga Orchestrator: сага с инвентарём, outbox (два топика), сторож, тесты |
 | [Контейнеризация](docker.md) | Multi-stage Dockerfile, сборка из корня, compose |
 | [Генерация API-документации](code-reference.md) | pdoc: как сгенерировать документацию из docstrings |
 | [ADR](adr/0001-catalog-service-review.md) | Реестр архитектурных решений (результаты ревью): [ADR-0001: catalog-service](adr/0001-catalog-service-review.md), [ADR-0002: auth-service](adr/0002-auth-service-review.md) |
